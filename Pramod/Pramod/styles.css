@@ -1,0 +1,244 @@
+/* Reset and base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Times New Roman", Times, serif;
+  font-size: 12pt;
+  line-height: 1.4;
+  color: #000;
+  background: #fff;
+}
+
+.container {
+  width: 80%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+/* --- PAGE SETUP FOR PRINT --- */
+@page {
+  size: A4;
+  margin: 1.5cm;
+}
+
+@media print {
+  @page {
+    margin: 1.5cm;
+  }
+
+  .page {
+    break-after: page;
+    min-height: 100%;
+  }
+
+  h2, h3, p, ol, ul, li {
+    page-break-inside: avoid;
+    orphans: 3;
+    widows: 3;
+  }
+
+  /* Force each major section to start on a new page */
+  #contents,
+  #introduction,
+  #history,
+  #structure,
+  #prospects,
+  #conclusion,
+  #references {
+    break-before: page;
+  }
+
+  body > :not(.page) {
+    display: none;
+  }
+}
+
+/* --- HEADER & FOOTER --- */
+.site-header {
+  text-align: center;
+  padding: 20px 0;
+  border-bottom: 1px solid #000;
+  margin-bottom: 20px;
+}
+
+.site-title {
+  font-size: 24pt;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.site-subtitle {
+  font-size: 14pt;
+  font-style: italic;
+}
+
+.site-footer {
+  text-align: center;
+  font-size: 10pt;
+  margin-top: 40px;
+  padding-top: 10px;
+  border-top: 1px solid #ccc;
+}
+
+.site-footer a {
+  color: #000;
+  text-decoration: underline;
+}
+
+/* --- COVER PAGE --- */
+.cover-container {
+  text-align: center;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 40px;
+  line-height: 2;
+}
+
+.org {
+  font-size: 14pt;
+  margin: 8px 0;
+}
+
+.doc-title {
+  font-size: 18pt;
+  font-weight: bold;
+  margin: 30px 0;
+}
+
+.doc-topic {
+  font-size: 16pt;
+  font-weight: bold;
+  margin: 20px 0;
+}
+
+.credits {
+  margin: 40px 0;
+  text-align: left;
+  align-self: flex-start;
+  margin-left: 20%;
+}
+
+.credits p {
+  margin: 10px 0;
+}
+
+.place-year {
+  margin-top: auto;
+  text-align: center;
+  font-size: 14pt;
+}
+
+/* --- TABLE OF CONTENTS --- */
+.toc h2 {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 18pt;
+}
+
+.toc-nav ol {
+  list-style-type: none;
+  counter-reset: section;
+  padding-left: 0;
+}
+
+.toc-nav > ol > li {
+  counter-increment: section;
+  margin-bottom: 10px;
+  font-weight: bold;
+}
+
+.toc-nav > ol > li::before {
+  content: counters(section, ".") " ";
+}
+
+.toc-nav ol ol {
+  counter-reset: subsection;
+  margin: 10px 0 10px 20px;
+}
+
+.toc-nav ol ol li {
+  counter-increment: subsection;
+  margin: 5px 0;
+}
+
+.toc-nav ol ol li::before {
+  content: counters(section, ".") "." counters(subsection, ".") " ";
+}
+
+.toc-nav a {
+  color: black;
+  text-decoration: none;
+  display: inline-block;
+  width: 100%;
+}
+
+.toc-nav a::after {
+  content: leader('.') target-counter(attr(href), page);
+  font-family: monospace;
+  float: right;
+  text-align: right;
+  min-width: 3ch;
+}
+
+/* --- SECTIONS --- */
+.page h2 {
+  font-size: 16pt;
+  font-weight: bold;
+  margin: 20px 0 10px;
+  text-align: center;
+}
+
+.page h3 {
+  font-size: 14pt;
+  font-weight: bold;
+  margin: 15px 0 8px;
+  text-align: left;
+}
+
+.page p {
+  margin: 8px 0;
+  text-align: justify;
+  text-indent: 20px;
+}
+
+.page ul, .page ol {
+  margin: 10px 0 10px 30px;
+  line-height: 1.4;
+}
+
+.page li {
+  margin: 5px 0;
+}
+
+/* --- FIGURES --- */
+.figure {
+  margin: 20px auto;
+  text-align: center;
+  font-style: italic;
+  font-size: 11pt;
+}
+
+/* --- REFERENCES --- */
+.references {
+  list-style-type: decimal;
+  padding-left: 40px;
+}
+
+.references > li {
+  margin-bottom: 10px;
+  text-align: justify;
+}
+
+/* --- LINKS --- */
+a {
+  color: #000;
+  text-decoration: underline;
+}
